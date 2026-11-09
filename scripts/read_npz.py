@@ -1,14 +1,14 @@
 """Sanity check: draw extracted landmarks back onto the source video.
 
-    python src/extract/view_npz.py --npz data/landmarks/asl_citizen/xyz.npz \
+    python scripts/read_npz.py --npz data/landmarks/asl_citizen/xyz.npz \
         --video data/asl_citizen/videos/xyz.mp4 --out check_xyz.mp4
 
     # pick 20 random extracted videos and render them all
-    python src/extract/view_npz.py --random 20 --npz-dir data/landmarks/asl_citizen \
+    python scripts/read_npz.py --random 20 --npz-dir data/landmarks/asl_citizen \
         --video-dir data/asl_citizen/videos --out-dir checks/
 
 Without --video, landmarks are drawn on a black canvas.
-Copy the output mp4s to your Mac (rsync) and watch them: the skeleton should
+Copy the output mp4s to local (rsync) and watch them: the skeleton should
 sit on the hands. Off-by-a-few-frames lag or swapped colors are red flags.
 """
 

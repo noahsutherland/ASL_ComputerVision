@@ -1,6 +1,6 @@
 """Shared MediaPipe landmark extraction.
 
-Every part of the project (batch extraction, live demo, real-time app) should
+Every part of this project (batch extraction, live demo, real-time app) should
 build frame features through `LandmarkExtractor.process()` so the feature
 layout is identical everywhere.
 
@@ -26,9 +26,6 @@ input, so on un-mirrored frames its "Left" label is the signer's RIGHT hand.
 That is fine as long as every source is treated the same way, which is why
 nothing gets flipped. Flip only the image you *display*, after extraction.
 """
-
-from __future__ import annotations
-
 import os
 from dataclasses import dataclass
 
@@ -36,7 +33,7 @@ import numpy as np
 import mediapipe as mp
 from mediapipe.tasks.python import BaseOptions, vision
 
-# ---- feature layout -------------------------------------------------------
+# feature layout 
 N_HAND = 21
 POSE_IDS = [0, 11, 12, 13, 14, 15, 16]  # nose, shoulders, elbows, wrists
 POSE_NAMES = ["nose", "l_shoulder", "r_shoulder", "l_elbow", "r_elbow", "l_wrist", "r_wrist"]
@@ -49,7 +46,7 @@ FEATURE_DIM = 150
 
 MODEL_DIR_DEFAULT = os.environ.get(
     "ASL_MODEL_DIR",
-    os.path.join(os.path.dirname(__file__), "..", "..", "models", "mediapipe"),
+    os.path.join(os.path.dirname(__file__), "..", "models", "mediapipe"),
 )
 
 
@@ -181,7 +178,7 @@ class LandmarkExtractor:
         self.close()
 
 
-# ---- drawing helpers (used by the live demo and the viewer) ---------------
+# drawing helpers (used by the live demo and viewer) 
 HAND_EDGES = [(0, 1), (1, 2), (2, 3), (3, 4), (0, 5), (5, 6), (6, 7), (7, 8),
               (5, 9), (9, 10), (10, 11), (11, 12), (9, 13), (13, 14), (14, 15),
               (15, 16), (13, 17), (17, 18), (18, 19), (19, 20), (0, 17)]

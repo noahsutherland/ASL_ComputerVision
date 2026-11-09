@@ -1,8 +1,8 @@
-"""Live webcam check of the landmark extractor (run on your Mac, not the cluster).
+"""Live webcam check of the landmark extractor (run locally(not sure if it will work for you I built for mac), do not the cluster).
 
-    python src/extract/live_demo.py            # hands + pose
-    python src/extract/live_demo.py --no-pose  # hands only, faster
-    python src/extract/live_demo.py --record out.npz   # also save landmarks
+    python scripts/live_demo.py            # hands + pose
+    python scripts/live_demo.py --no-pose  # hands only, faster
+    python scripts/live_demo.py --record out.npz   # also save landmarks
 
 Keys: q = quit, r = start/stop recording (with --record)
 

@@ -22,7 +22,7 @@ MODE="$1"; IN="$2"; OUT="$3"; shift 3
 cd "${SLURM_SUBMIT_DIR}"
 mkdir -p logs
 
-# Activate the project environment (edit to match your setup)
+# Activate the project environment (edit to match setup)
 source .venv/bin/activate
 
 # Keep MediaPipe/OpenCV from oversubscribing the cores Slurm gave us
