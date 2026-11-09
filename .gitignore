@@ -2,3 +2,8 @@
 .venv/
 README.md
 data/
+models/
+logs/
+checks/
+*.npz
+*.task
