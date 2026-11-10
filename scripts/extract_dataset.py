@@ -17,10 +17,10 @@ Re-running will skip videos that already have an output, so if we have kill a jo
 we can just resubmit.
 
 Bash commands:
-    python scripts/dataset_extract.py --input-dir data/asl_citizen/videos \
+    python scripts/extract_datasets.py --input-dir data/ASL_Citizen/videos \
         --output-dir data/landmarks/asl_citizen --mode video --workers 8
 
-    python scripts/dataset_extract.py --input-dir data/alphaset/static \
+    python scripts/extract_datasets.py --input-dir data/SignAlphaSet \
         --output-dir data/landmarks/alphaset_static --mode image --workers 8
 """
 import argparse
