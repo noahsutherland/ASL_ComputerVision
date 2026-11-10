@@ -8,3 +8,4 @@ checks/
 *.npz
 *.task
 __pycache__
+myenv/
