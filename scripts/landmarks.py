@@ -53,8 +53,8 @@ MODEL_DIR_DEFAULT = os.environ.get(
 @dataclass
 class ExtractorConfig:
     model_dir: str = MODEL_DIR_DEFAULT
-    hand_model: str = "hand_landmarker.task"
-    pose_model: str = "pose_landmarker_lite.task"
+    hand_model: str = "holistic_landmarker.task"
+    pose_model: str = "holistic_landmarker.task"
     num_hands: int = 2
     min_detection: float = 0.5
     min_presence: float = 0.5
