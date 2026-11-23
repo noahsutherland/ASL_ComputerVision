@@ -1,4 +1,4 @@
-"""PyTorch Dataset for ASL Citizen landmark clips. (next step is dataloader)
+"""PyTorch Dataset for ASL Citizen landmark clips. (next step is building the model then dataloader)
  
 Reads labels.csv (made by build_labels.py), loads each clip's raw (T, 150)
 landmarks once into memory, and runs preprocess() every time a clip is
