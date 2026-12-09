@@ -1,0 +1,23 @@
+{"time": "2026-12-09 16:47:30", "glosses": ["FINISH", "WANT1"], "top3": [["FINISH", "NO", "HELLO"], ["WANT1", "FINISH", "WHAT1"]], "caption": null, "error": null}
+{"time": "2026-12-09 16:47:41", "glosses": ["FINISH"], "top3": [["FINISH", "NO", "HELLO"]], "caption": null, "error": null}
+{"time": "2026-12-09 16:47:48", "glosses": ["FINISH"], "top3": [["FINISH", "NO", "FAMILY"]], "caption": null, "error": null}
+{"time": "2026-12-09 16:47:54", "glosses": ["THANKYOU"], "top3": [["THANKYOU", "GOOD", "EAT1"]], "caption": null, "error": null}
+{"time": "2026-12-09 16:48:04", "glosses": ["SORRY"], "top3": [["SORRY", "KNOW", "NOSIGN"]], "caption": null, "error": null}
+{"time": "2026-12-09 16:48:10", "glosses": ["SORRY"], "top3": [["SORRY", "TIRED", "KNOW"]], "caption": null, "error": null}
+{"time": "2026-12-09 16:48:32", "glosses": ["BATHROOM"], "top3": [["BATHROOM", "WHY", "HOME"]], "caption": null, "error": null}
+{"time": "2026-12-09 16:48:40", "glosses": ["NO"], "top3": [["NO", "WHERE", "FINISH"]], "caption": null, "error": null}
+{"time": "2026-12-09 16:48:52", "glosses": ["BATHROOM"], "top3": [["BATHROOM", "WHERE", "WHY"]], "caption": null, "error": null}
+{"time": "2026-12-09 16:48:59", "glosses": ["BATHROOM", "SORRY"], "top3": [["BATHROOM", "YES", "WHERE"], ["SORRY", "TIRED", "KNOW"]], "caption": null, "error": null}
+{"time": "2026-12-09 16:49:11", "glosses": ["FINISH"], "top3": [["FINISH", "FRIEND", "NO"]], "caption": null, "error": null}
+{"time": "2026-12-09 16:49:15", "glosses": ["THANKYOU"], "top3": [["THANKYOU", "GOOD", "SAD"]], "caption": null, "error": null}
+{"time": "2026-12-09 16:49:19", "glosses": ["EAT1"], "top3": [["EAT1", "THANKYOU", "UNDERSTAND"]], "caption": null, "error": null}
+{"time": "2026-12-09 16:50:20", "glosses": ["LOVE"], "top3": [["LOVE", "WORK", "HELP"]], "caption": null, "error": null}
+{"time": "2026-12-09 16:51:39", "glosses": ["GOOD", "THANKYOU"], "top3": [["GOOD", "THANKYOU", "HELP"], ["THANKYOU", "STOP", "GOOD"]], "caption": null, "error": null}
+{"time": "2026-12-09 16:52:01", "glosses": ["WATER"], "top3": [["WATER", "NOSIGN", "MOTHER"]], "caption": null, "error": null}
+{"time": "2026-12-09 16:52:21", "glosses": ["BATHROOM", "NO"], "top3": [["BATHROOM", "YES", "HOME"], ["NO", "WHERE", "MOTHER"]], "caption": null, "error": null}
+{"time": "2026-12-09 16:52:51", "glosses": ["FINISH", "BATHROOM", "YES"], "top3": [["FINISH", "NO", "FAMILY"], ["BATHROOM", "YES", "FRIEND"], ["YES", "BATHROOM", "NO"]], "caption": null, "error": null}
+{"time": "2026-12-09 16:52:59", "glosses": ["YES"], "top3": [["YES", "NO", "NEED"]], "caption": null, "error": null}
+{"time": "2026-12-09 16:53:03", "glosses": ["MOTHER"], "top3": [["MOTHER", "NOSIGN", "FATHER"]], "caption": null, "error": null}
+{"time": "2026-12-09 16:53:08", "glosses": ["EAT1"], "top3": [["EAT1", "THANKYOU", "NOSIGN"]], "caption": null, "error": null}
+{"time": "2026-12-09 16:53:13", "glosses": ["WATER"], "top3": [["WATER", "WHO", "NOSIGN"]], "caption": null, "error": null}
+{"time": "2026-12-09 16:53:28", "glosses": ["WATER"], "top3": [["WATER", "WHERE", "HOME"]], "caption": null, "error": null}

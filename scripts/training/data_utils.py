@@ -92,8 +92,7 @@ def feature_stats(ds, min_std: float = 1e-3):
         n += x.shape[0]
     mean = s / n
     std = np.sqrt(np.maximum(ss / n - mean ** 2, 0.0))
-    return mean.astype(np.float32), np.maximum(std, min_std).astype(np.float32)
-
+    return mean.astype(np.float32), np.where(std < min_std, 1.0, std).astype(np.float32)
 
 def looks_normalized(mean: np.ndarray, std: np.ndarray) -> bool:
     """True if the dataset output already looks z-scored (mean ~0, std ~1)."""
