@@ -100,18 +100,72 @@ def _read_jsonl(path):
     return out
  
  
+DROP_TOKENS = {"HOLD"}                 # NCSLGR annotation, not a sign
+MAX_NCSLGR_TOKENS = 12                # long corpus sentences make poor examples
+ 
+ 
+def clean_ncslgr(gloss: str):
+    """Make an NCSLGR gloss look like our recognizer's output, or None to skip the pair.
+ 
+    Skipped: pairs containing quoted gestures (5"looking, know") or English words
+    written into the gloss (the, for, suitcase). Our recognizer never produces those.
+    Cleaned token by token:
+        (1h)DRINK, (25)WHY, (2h)(B-L)NOTHING -> DRINK, WHY, NOTHING   handshape notes
+        alt.VISIT -> VISIT                                            alternating
+        HELP+, DRINK++ -> HELP, DRINK                                 repetition
+        #NO, #WHAT -> NO, WHAT                                        lexicalized fingerspelling
+        IX-3p:i, STAY:b -> IX-3p, STAY                                location index
+        HOLD -> (removed)
+    Kept: fs-JOHN (fingerspelled), ns-... (name signs), IX-1p / POSS-1p (pronouns),
+    compounds like TEACH+AGENT. The prompt explains IX and fs-.
+    """
+    toks = gloss.replace("&gt;", ">").replace("&lt;", "<").split()
+    out = []
+    for t in toks:
+        if '"' in t:
+            return None
+        bare = re.sub(r"^(\(.*?\))+", "", t)
+        if re.fullmatch(r"[a-z][a-z'\-]*", bare):          # an English word, not a gloss
+            return None
+        bare = re.sub(r"^alt\.", "", bare)
+        bare = re.sub(r"^#", "", bare)
+        bare = re.sub(r":[a-z]$", "", bare)
+        bare = re.sub(r"\++$", "", bare)
+        if not bare or bare in DROP_TOKENS:
+            continue
+        out.append(bare)
+    if not out or len(out) > MAX_NCSLGR_TOKENS:
+        return None
+    return " ".join(out)
+ 
+ 
 @functools.lru_cache(maxsize=1)
 def load_pairs():
-    """All example pairs, each with a set of token keys for matching."""
-    pairs = []
+    """All example pairs, each with a set of token keys for matching.
+ 
+    Seed pairs are used as written. NCSLGR pairs go through clean_ncslgr(), and
+    duplicates (the corpus repeats many sentences) are kept once.
+    """
+    pairs, seen = [], set()
     for src, path in (("seed", SEED_PAIRS), ("ncslgr", NCSLGR_PAIRS)):
         for d in _read_jsonl(path):
-            toks = d["gloss"].split()
-            if src == "ncslgr" and len(toks) > 12:      # long corpus sentences make poor examples
+            gloss = d["gloss"] if src == "seed" else clean_ncslgr(d["gloss"])
+            if not gloss:
                 continue
-            pairs.append({"gloss": d["gloss"], "text": d["text"], "src": src,
-                          "keys": {token_key(t) for t in toks}})
+            k = (gloss, d["text"].strip())
+            if k in seen:
+                continue
+            seen.add(k)
+            pairs.append({"gloss": gloss, "text": d["text"].strip(), "src": src,
+                          "keys": {token_key(t) for t in gloss.split()}})
     return pairs
+ 
+ 
+def pair_stats():
+    raw = len(_read_jsonl(NCSLGR_PAIRS))
+    p = load_pairs()
+    return {"seed": sum(x["src"] == "seed" for x in p),
+            "ncslgr_kept": sum(x["src"] == "ncslgr" for x in p), "ncslgr_raw": raw}
  
  
 def pick_examples(glosses, k=K_EXAMPLES):
@@ -220,10 +274,23 @@ def warm_up(model=None):
  
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("glosses", nargs="+", help="e.g. MOTHER SICK  or  WANT1 WATER")
+    p.add_argument("glosses", nargs="*", help="e.g. MOTHER SICK  or  WANT1 WATER")
     p.add_argument("--model", default=MODEL)
     p.add_argument("--show-prompt", action="store_true")
+    p.add_argument("--stats", action="store_true",
+                   help="print how many example pairs are available (no Ollama needed)")
     args = p.parse_args()
+ 
+    if args.stats:
+        s = pair_stats()
+        print(f"seed pairs: {s['seed']}   NCSLGR pairs kept after cleaning: "
+              f"{s['ncslgr_kept']} of {s['ncslgr_raw']}")
+        for x in [x for x in load_pairs() if x["src"] == "ncslgr"][:15]:
+            print(f"  {x['gloss']:40s} -> {x['text']}")
+        if not args.glosses:
+            return
+    if not args.glosses:
+        p.error("give at least one gloss, e.g. MOTHER SICK")
  
     clean = [clean_label(g) for g in args.glosses]
     if args.show_prompt:
@@ -241,4 +308,3 @@ def main():
  
 if __name__ == "__main__":
     main()
- 
