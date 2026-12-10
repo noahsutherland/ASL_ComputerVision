@@ -1,0 +1,266 @@
+{
+  "n_pairs": 1874,
+  "covered": {
+    "BAD": {
+      "pairs": 12,
+      "spellings": {
+        "BAD": 12
+      }
+    },
+    "DRINK1": {
+      "pairs": 9,
+      "spellings": {
+        "DRINK": 7,
+        "DRINK++": 1,
+        "DRINK+": 1
+      }
+    },
+    "EAT1": {
+      "pairs": 49,
+      "spellings": {
+        "EAT": 47,
+        "EAT+": 4
+      }
+    },
+    "FAMILY": {
+      "pairs": 2,
+      "spellings": {
+        "FAMILY": 2
+      }
+    },
+    "FATHER": {
+      "pairs": 35,
+      "spellings": {
+        "FATHER": 35
+      }
+    },
+    "FINISH": {
+      "pairs": 104,
+      "spellings": {
+        "FINISH": 106,
+        "(1h)FINISH": 2
+      }
+    },
+    "FRIEND": {
+      "pairs": 30,
+      "spellings": {
+        "FRIEND": 32
+      }
+    },
+    "GOOD": {
+      "pairs": 17,
+      "spellings": {
+        "GOOD": 18
+      }
+    },
+    "HAPPY": {
+      "pairs": 5,
+      "spellings": {
+        "HAPPY": 4,
+        "(2h)HAPPY": 1
+      }
+    },
+    "HELLO": {
+      "pairs": 1,
+      "spellings": {
+        "HELLO": 1
+      }
+    },
+    "HELP": {
+      "pairs": 2,
+      "spellings": {
+        "HELP": 1,
+        "HELP+": 1
+      }
+    },
+    "HOME": {
+      "pairs": 9,
+      "spellings": {
+        "HOME": 9
+      }
+    },
+    "KNOW": {
+      "pairs": 100,
+      "spellings": {
+        "KNOW": 52,
+        "KNOW+": 1,
+        "know\"": 56,
+        "know": 1,
+        "know,": 1
+      }
+    },
+    "LIKE": {
+      "pairs": 76,
+      "spellings": {
+        "LIKE": 81
+      }
+    },
+    "LOVE": {
+      "pairs": 44,
+      "spellings": {
+        "LOVE": 35,
+        "(1h)LOVE": 9
+      }
+    },
+    "MORE": {
+      "pairs": 26,
+      "spellings": {
+        "MORE": 22,
+        "more\"": 6
+      }
+    },
+    "MOTHER": {
+      "pairs": 76,
+      "spellings": {
+        "MOTHER": 74,
+        "MOTHER+": 3
+      }
+    },
+    "NAME": {
+      "pairs": 6,
+      "spellings": {
+        "NAME": 7
+      }
+    },
+    "NO": {
+      "pairs": 31,
+      "spellings": {
+        "no\"+": 4,
+        "no\"": 10,
+        "#NO++": 3,
+        "#NO+": 3,
+        "#NO": 8,
+        "5\"no": 3,
+        "no\"++": 1,
+        "(2h)5\"no": 3,
+        "5\"no,": 1
+      }
+    },
+    "SAD": {
+      "pairs": 1,
+      "spellings": {
+        "SAD": 1
+      }
+    },
+    "SCHOOL": {
+      "pairs": 8,
+      "spellings": {
+        "SCHOOL": 8
+      }
+    },
+    "SICK": {
+      "pairs": 2,
+      "spellings": {
+        "SICK+": 1,
+        "SICK": 1,
+        "(1h)SICK+": 1
+      }
+    },
+    "SORRY": {
+      "pairs": 1,
+      "spellings": {
+        "SORRY": 1
+      }
+    },
+    "STOP": {
+      "pairs": 5,
+      "spellings": {
+        "STOP": 5
+      }
+    },
+    "TIRED": {
+      "pairs": 3,
+      "spellings": {
+        "TIRED": 3
+      }
+    },
+    "TODAY": {
+      "pairs": 1,
+      "spellings": {
+        "TODAY": 1
+      }
+    },
+    "TOMORROW": {
+      "pairs": 10,
+      "spellings": {
+        "TOMORROW": 10
+      }
+    },
+    "UNDERSTAND": {
+      "pairs": 6,
+      "spellings": {
+        "UNDERSTAND": 7
+      }
+    },
+    "WANT1": {
+      "pairs": 24,
+      "spellings": {
+        "(1h)WANT": 1,
+        "WANT": 22,
+        "WANT+": 1
+      }
+    },
+    "WATER": {
+      "pairs": 15,
+      "spellings": {
+        "WATER": 13,
+        "water\"+": 1,
+        "water\"": 2,
+        "water\"++": 1
+      }
+    },
+    "WHAT1": {
+      "pairs": 40,
+      "spellings": {
+        "\"WHAT\"": 38,
+        "5\"what": 1,
+        "#WHAT": 2,
+        "what": 1,
+        "WHAT": 1,
+        "(1h)\"WHAT\"": 1
+      }
+    },
+    "WHERE": {
+      "pairs": 10,
+      "spellings": {
+        "WHERE": 11
+      }
+    },
+    "WHO": {
+      "pairs": 89,
+      "spellings": {
+        "WHO": 92
+      }
+    },
+    "WHY": {
+      "pairs": 48,
+      "spellings": {
+        "(25)WHY": 36,
+        "(25&gt;Y)WHY": 1,
+        "(Y)WHY": 4,
+        "(Y)WHY+": 1,
+        "#WHY": 6
+      }
+    },
+    "WORK": {
+      "pairs": 24,
+      "spellings": {
+        "WORK": 24
+      }
+    },
+    "YES": {
+      "pairs": 7,
+      "spellings": {
+        "YES": 7
+      }
+    }
+  },
+  "missing": [
+    "BATHROOM",
+    "NEED",
+    "PLEASE",
+    "THANKYOU"
+  ],
+  "pairs_with_any": 754,
+  "pairs_with_2plus": 158
+}
