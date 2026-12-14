@@ -6,8 +6,9 @@ This is the function live_caption.py calls when the signer pauses:
         --translator scripts/captions/translate.py:gloss_to_english
  
 Try it on its own (Ollama must be running (done locally for demo ofc)):
+
 (installation of Ollama and Qwen locally(steps for linux, Idk how these would translate to mac but it would be easy to google)
-: curl -fsSL https://ollama.com/install.sh | sh
+curl -fsSL https://ollama.com/install.sh | sh
 ollama pull qwen3:4b
 ollama pull qwen3:1.7b)
  
