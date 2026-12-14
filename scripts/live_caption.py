@@ -20,7 +20,10 @@ Translator hook (for the Qwen3 side): any function f(glosses: list[str]) -> str,
 given as  path/to/file.py:function  or  package.module:function.
 Every finished sentence (glosses + caption) is also appended to --log as JSON lines.
 
-Keys: q quit | c clear captions | d toggle debug panel
+Window: video with the caption bar on the left, control panel on the right
+(styled after the team's UI drafts, see caption_ui.py). Buttons are clickable.
+Keys: space pause/resume | c clear | +/- caption size | o caption opacity
+      h hide/show captions | d predictions panel | k skeleton | q or Esc quit
 """
 from __future__ import annotations
 
@@ -31,7 +34,6 @@ import json
 import os
 import queue
 import sys
-import textwrap
 import threading
 import time
 from collections import deque
@@ -214,47 +216,13 @@ class CaptionWorker(threading.Thread):
 
 
 # ---------------------------------------------------------------------------
-# Drawing
-# ---------------------------------------------------------------------------
-def put(img, text, org, scale=0.6, color=(255, 255, 255), thick=1):
-    cv2.putText(img, text, org, cv2.FONT_HERSHEY_SIMPLEX, scale, (0, 0, 0), thick + 3, cv2.LINE_AA)
-    cv2.putText(img, text, org, cv2.FONT_HERSHEY_SIMPLEX, scale, color, thick, cv2.LINE_AA)
-
-
-def draw_overlay(view, fps, feat, probs, vocab, current, captions, debug, translating):
-    h, w = view.shape[:2]
-    put(view, f"{fps:4.1f} FPS  hands L:{int(feat[FLAG_LEFT])} R:{int(feat[FLAG_RIGHT])}", (10, 25))
-
-    if debug and probs is not None:
-        order = np.argsort(probs)[::-1][:3]
-        for k, i in enumerate(order):
-            y = 55 + 26 * k
-            cv2.rectangle(view, (10, y - 16), (10 + int(160 * probs[i]), y + 4), (0, 160, 255), -1)
-            put(view, f"{vocab[i]} {probs[i]:.2f}", (14, y), 0.55)
-
-    # caption box
-    lines = []
-    for gl, en in captions[-2:]:
-        lines += textwrap.wrap(en if en else gl, 48)
-    if current:
-        lines.append("> " + " ".join(current))
-    lines = lines[-4:]
-    if lines:
-        box_h = 34 * len(lines) + 16
-        overlay = view.copy()
-        cv2.rectangle(overlay, (0, h - box_h), (w, h), (0, 0, 0), -1)
-        cv2.addWeighted(overlay, 0.55, view, 0.45, 0, view)
-        for k, line in enumerate(lines):
-            color = (0, 255, 255) if line.startswith("> ") else (255, 255, 255)
-            put(view, line, (16, h - box_h + 30 + 34 * k), 0.8, color, 2)
-    if translating:
-        put(view, "translating...", (w - 170, 25), 0.55, (0, 255, 255))
-    return view
-
-
-# ---------------------------------------------------------------------------
 # Main loop
 # ---------------------------------------------------------------------------
+KEYS = {ord(" "): "toggle_pause", ord("c"): "clear", ord("d"): "debug", ord("h"): "toggle_captions",
+        ord("o"): "opacity", ord("+"): "size_up", ord("="): "size_up", ord("-"): "size_down",
+        ord("k"): "skeleton"}
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--ckpt", default="models/best.pt")
@@ -267,11 +235,15 @@ def main():
     p.add_argument("--pause", type=float, default=1.0, help="seconds without a sign that end a sentence")
     p.add_argument("--idle", type=float, default=0.4,
                    help="no hands for this many seconds counts as resting")
+    p.add_argument("--no-hands-timeout", type=float, default=6.0,
+                   help="show the 'No hands detected' card after this many seconds (0 = never)")
     p.add_argument("--translator", default=None, help="file.py:function or module:function")
     p.add_argument("--log", default="captions_log.jsonl")
     p.add_argument("--model-dir", default=None, help="MediaPipe .task files (default: models/mediapipe)")
     p.add_argument("--no-pose", action="store_true",
                    help="hands only; NOT recommended, the model was trained with pose")
+    p.add_argument("--display-height", type=int, default=560, help="window height in pixels")
+    p.add_argument("--caption-size", default="Medium", choices=["Small", "Medium", "Large"])
     p.add_argument("--no-display", action="store_true", help="print glosses only (no window)")
     args = p.parse_args()
 
@@ -292,10 +264,20 @@ def main():
                  "or VS Code in System Settings > Privacy & Security > Camera.")
     file_fps = (cap.get(cv2.CAP_PROP_FPS) or 30.0) if args.video else None
 
+    ui = None
+    if not args.no_display:
+        from caption_ui import CaptionUI
+        tr_name = args.translator.rpartition(":")[2] if args.translator else "Off (glosses only)"
+        ui = CaptionUI(display_h=args.display_height, translator_name=tr_name,
+                       source=os.path.basename(args.video) if args.video else "Webcam",
+                       caption_size=args.caption_size)
+        ui.open()
+
     buf: deque = deque()            # (t, feat)
     probs, last_pred_t = None, -1e9
     fps, last_frame_t = 0.0, None
-    debug = True
+    debug, skeleton, paused = True, True, False
+    last_hand_t = 0.0
     t0 = time.monotonic()
     frame_i = 0
 
@@ -309,52 +291,75 @@ def main():
             frame_i += 1
 
             feat, _, _ = ex.process(frame, int(t * 1000))     # frame is NOT mirrored
-            buf.append((t, feat))
-            while buf and t - buf[0][0] > args.window:
-                buf.popleft()
+            hand_l, hand_r = feat[FLAG_LEFT] > 0.5, feat[FLAG_RIGHT] > 0.5
+            if hand_l or hand_r:
+                last_hand_t = t
 
-            if t - last_pred_t >= args.every and len(buf) >= 4:
-                last_pred_t = t
-                frames = np.stack([f for _, f in buf])
-                times = np.array([ft for ft, _ in buf])
-                hands = (frames[:, FLAG_LEFT] > 0.5) | (frames[:, FLAG_RIGHT] > 0.5)
-                # No hands in the last --idle seconds = resting. Skip the model, so a
-                # sign that just ended (still in the window) can't keep being predicted.
-                recent = hands[times >= t - args.idle]
-                probs = rec.predict(frames) if recent.any() else None
-                new, done = dec.update(probs, t)
-                if new and args.no_display:
-                    print(f"  gloss: {new}", flush=True)
-                if done:
-                    worker.submit(*done)
+            if not paused:
+                buf.append((t, feat))
+                while buf and t - buf[0][0] > args.window:
+                    buf.popleft()
+
+                if t - last_pred_t >= args.every and len(buf) >= 4:
+                    last_pred_t = t
+                    frames = np.stack([f for _, f in buf])
+                    times = np.array([ft for ft, _ in buf])
+                    hands = (frames[:, FLAG_LEFT] > 0.5) | (frames[:, FLAG_RIGHT] > 0.5)
+                    # No hands in the last --idle seconds = resting. Skip the model, so a
+                    # sign that just ended (still in the window) can't keep being predicted.
+                    recent = hands[times >= t - args.idle]
+                    probs = rec.predict(frames) if recent.any() else None
+                    new, done = dec.update(probs, t)
+                    if new and args.no_display:
+                        print(f"  gloss: {new}", flush=True)
+                    if done:
+                        worker.submit(*done)
 
             now = time.monotonic()
             if last_frame_t is not None:
                 fps = 0.9 * fps + 0.1 / max(now - last_frame_t, 1e-6)
             last_frame_t = now
 
-            if not args.no_display:
-                view = draw_features(frame.copy(), feat)
-                view = cv2.flip(view, 1)                       # mirror for display only
-                caps = worker.snapshot()
-                translating = bool(caps) and caps[-1][1] is None and worker.translate is not None
-                draw_overlay(view, fps, feat, probs, rec.vocab, dec.sentence, caps, debug, translating)
-                cv2.imshow("ASL live captions", view)
-                key = cv2.waitKey(1) & 0xFF
-                if key == ord("q"):
-                    break
-                if key == ord("c"):
+            if ui is None:
+                continue
+
+            view = draw_features(frame.copy(), feat) if skeleton else frame.copy()
+            view = cv2.flip(view, 1)                           # mirror for display only
+            caps = worker.snapshot()
+            no_hands = (args.no_hands_timeout > 0 and not paused
+                        and t - last_hand_t > args.no_hands_timeout)
+            canvas = ui.render(view, {
+                "fps": fps, "hand_l": bool(hand_l), "hand_r": bool(hand_r),
+                "probs": None if paused else probs, "vocab": rec.vocab, "debug": debug,
+                "captions": caps, "current": list(dec.sentence),
+                "translating": bool(caps) and caps[-1][1] is None and worker.translate is not None,
+                "paused": paused, "no_hands": no_hands})
+            key = ui.show(canvas)
+            if key in (ord("q"), 27):                           # q or Esc
+                break
+
+            for action in ui.actions() + ([KEYS[key]] if key in KEYS else []):
+                if ui.apply(action):
+                    continue
+                if action == "toggle_pause":
+                    paused = not paused
+                    buf.clear()                                 # don't mix old frames in
+                    dec.run_label, dec.run_count = None, 0
+                    last_hand_t = t
+                elif action == "clear":
                     dec.reset()
                     worker.captions.clear()
-                if key == ord("d"):
+                elif action == "debug":
                     debug = not debug
+                elif action == "skeleton":
+                    skeleton = not skeleton
 
     # flush an unfinished sentence (e.g. end of a video file)
     if dec.sentence:
         worker.submit(dec.sentence, dec.alternatives)
     cap.release()
-    if not args.no_display:
-        cv2.destroyAllWindows()
+    if ui is not None:
+        ui.close()
     worker.wait()
 
 
