@@ -1,33 +1,29 @@
-"""Gloss sequence  to grammatically correct english sentence, using Qwen3 through Ollama.
+"""Gloss sequence -> one grammatical English sentence, using Qwen3 through Ollama.
  
 This is the function live_caption.py calls when the signer pauses:
  
     python scripts/live_caption.py --ckpt models/best.pt \
         --translator scripts/captions/translate.py:gloss_to_english
  
-Try it on its own (Ollama must be running (done locally for demo ofc)):
-
-(installation of Ollama and Qwen locally(steps for linux, Idk how these would translate to mac but it would be easy to google)
-curl -fsSL https://ollama.com/install.sh | sh
-ollama pull qwen3:4b
-ollama pull qwen3:1.7b)
+Try it on its own (Ollama must be running, see the README steps):
  
+    python scripts/captions/translate.py MOTHER SICK
     python scripts/captions/translate.py WANT1 WATER --show-prompt
     python scripts/captions/translate.py WHERE BATHROOM --model qwen3:1.7b
  
 How a translation is made:
   1. Clean the model's labels: DRINK1 -> DRINK, THANKYOU -> THANK-YOU.
   2. Pick up to --k example pairs whose glosses overlap most with the input,
-     from hand-written pairs (seed_pairs.jsonl, our 40-sign vocabulary)
+     from our own hand-written pairs (seed_pairs.jsonl, our 40-sign vocabulary)
      and the NCSLGR corpus (data/ncslgr/gloss_pairs.jsonl).
-  3. Send instructions, those examples, and the input to Qwen3 with thinking OFF
-     (thinking would add seconds to every caption: enable_thinking=False) and temperature 0.
+  3. Send instructions + those examples + the input to Qwen3 with thinking OFF
+     (thinking would add seconds to every caption) and temperature 0.
   4. Clean the reply down to one sentence.
 If Ollama is not running or is too slow, a simple rule-based sentence is
 returned instead, so live captions never break.
  
 Settings can also come from environment variables:
-    ASL_LLM_MODEL   (default qwen3:4b)
+    ASL_LLM_MODEL   (default qwen3:1.7b; plain qwen3:4b is a thinking-only model, use qwen3:4b-instruct)
     OLLAMA_HOST     (default http://localhost:11434)
 """
 from __future__ import annotations
@@ -45,7 +41,7 @@ import urllib.request
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", ".."))
  
-MODEL = os.environ.get("ASL_LLM_MODEL", "qwen3:4b")
+MODEL = os.environ.get("ASL_LLM_MODEL", "qwen3:1.7b")
 HOST = os.environ.get("OLLAMA_HOST", "http://localhost:11434").rstrip("/")
 if not HOST.startswith("http"):
     HOST = "http://" + HOST
@@ -217,6 +213,7 @@ def ask_ollama(messages, model=None, timeout=TIMEOUT):
 def tidy(reply: str) -> str:
     """Model reply -> one clean sentence."""
     s = re.sub(r"<think>.*?</think>", "", reply, flags=re.S)      # in case thinking leaks through
+    s = re.sub(r"\s*/no_think|\s*/think", "", s)                 # Qwen3 sometimes echoes the switch
     s = next((line for line in s.strip().splitlines() if line.strip()), "")
     s = re.sub(r"^(english|translation|sentence)\s*:\s*", "", s.strip(), flags=re.I)
     s = s.strip().strip('"“”\'').strip()
@@ -273,6 +270,14 @@ def warm_up(model=None):
         return False
  
  
+# Load the model in the background as soon as this file is imported (live_caption.py
+# imports it at startup), so the first caption is not delayed by model loading.
+# Set ASL_LLM_NO_WARMUP=1 to skip.
+if __name__ != "__main__" and not os.environ.get("ASL_LLM_NO_WARMUP"):
+    import threading
+    threading.Thread(target=warm_up, daemon=True).start()
+ 
+ 
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("glosses", nargs="*", help="e.g. MOTHER SICK  or  WANT1 WATER")
@@ -309,3 +314,4 @@ def main():
  
 if __name__ == "__main__":
     main()
+ 

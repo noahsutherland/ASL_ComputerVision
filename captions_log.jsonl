@@ -73,3 +73,25 @@
 {"time": "2026-12-14 11:52:46", "glosses": ["THANKYOU"], "top3": [["THANKYOU", "GOOD", "EAT1"]], "caption": "Thank you.", "error": null}
 {"time": "2026-12-14 11:53:12", "glosses": ["WATER"], "top3": [["WATER", "NOSIGN", "MOTHER"]], "caption": "Water.", "error": null}
 {"time": "2026-12-14 11:53:22", "glosses": ["WATER", "MOTHER", "WATER"], "top3": [["WATER", "NOSIGN", "MORE"], ["MOTHER", "FATHER", "DRINK1"], ["WATER", "MOTHER", "NOSIGN"]], "caption": "Water mother water.", "error": null}
+{"time": "2026-12-14 12:39:49", "glosses": ["THANKYOU"], "top3": [["THANKYOU", "GOOD", "STOP"]], "caption": "Okay, let me tackle this ASL gloss translation request. The user has been consistently asking for translations of \"THANK-YOU\" phrases, and each time I've responded with a natural English sentence following the rules they specified.", "error": null}
+{"time": "2026-12-14 12:39:57", "glosses": ["PLEASE"], "top3": [["PLEASE", "HAPPY", "KNOW"]], "caption": "Okay, let's tackle this. The user has given me a gloss: \"PLEASE\". I need to translate it into English following the rules they specified.", "error": null}
+{"time": "2026-12-14 12:40:05", "glosses": ["HAPPY"], "top3": [["HAPPY", "GOOD", "PLEASE"]], "caption": "Okay, let's tackle this ASL gloss translation request. The user has been giving me a series of ASL glosses to translate into natural English sentences. Each time, I need to follow the specific rules they outlined.", "error": null}
+{"time": "2026-12-14 12:40:05", "glosses": ["PLEASE"], "top3": [["PLEASE", "HAPPY", "SICK"]], "caption": "Okay, let's tackle this. The user has given me a gloss: \"PLEASE\". I need to translate it into English following the rules they specified.", "error": null}
+{"time": "2026-12-14 12:40:10", "glosses": ["PLEASE"], "top3": [["PLEASE", "HAPPY", "LIKE"]], "caption": "Okay, let's tackle this. The user has given me a gloss: \"PLEASE\". I need to translate it into English following the rules they specified.", "error": null}
+{"time": "2026-12-14 12:43:21", "glosses": ["SCHOOL"], "top3": [["SCHOOL", "STOP", "GOOD"]], "caption": "I don't school.", "error": null}
+{"time": "2026-12-14 12:43:29", "glosses": ["LIKE"], "top3": [["LIKE", "PLEASE", "BAD"]], "caption": "I don't like.", "error": null}
+{"time": "2026-12-14 12:43:36", "glosses": ["WANT1"], "top3": [["WANT1", "WHAT1", "FAMILY"]], "caption": "I want no water.", "error": null}
+{"time": "2026-12-14 12:43:49", "glosses": ["PLEASE"], "top3": [["PLEASE", "HAPPY", "KNOW"]], "caption": "Please.", "error": null}
+{"time": "2026-12-14 12:43:55", "glosses": ["PLEASE"], "top3": [["PLEASE", "HAPPY", "KNOW"]], "caption": "Please.", "error": null}
+{"time": "2026-12-14 12:44:00", "glosses": ["SCHOOL"], "top3": [["SCHOOL", "HELP", "STOP"]], "caption": "I don't school.", "error": null}
+{"time": "2026-12-14 12:44:10", "glosses": ["STOP"], "top3": [["STOP", "SCHOOL", "WANT1"]], "caption": "Stop!", "error": null}
+{"time": "2026-12-14 12:44:16", "glosses": ["HAPPY"], "top3": [["HAPPY", "PLEASE", "GOOD"]], "caption": "Happy.", "error": null}
+{"time": "2026-12-14 12:44:26", "glosses": ["BATHROOM"], "top3": [["BATHROOM", "WHERE", "WHY"]], "caption": "I don't want to go to the bathroom.", "error": null}
+{"time": "2026-12-14 12:44:29", "glosses": ["BATHROOM"], "top3": [["BATHROOM", "WHY", "WHERE"]], "caption": "I don't want to go to the bathroom.", "error": null}
+{"time": "2026-12-14 12:44:33", "glosses": ["WHERE"], "top3": [["WHERE", "BATHROOM", "NO"]], "caption": "Where is it?", "error": null}
+{"time": "2026-12-14 12:44:36", "glosses": ["WANT1"], "top3": [["WANT1", "MOTHER", "FAMILY"]], "caption": "I want no water.", "error": null}
+{"time": "2026-12-14 12:44:49", "glosses": ["WANT1"], "top3": [["WANT1", "FINISH", "FAMILY"]], "caption": "I want no water.", "error": null}
+{"time": "2026-12-14 12:45:12", "glosses": ["WANT1", "WHERE"], "top3": [["WANT1", "FINISH", "FAMILY"], ["WHERE", "NO", "WATER"]], "caption": "I want where.", "error": null}
+{"time": "2026-12-14 12:45:29", "glosses": ["WATER"], "top3": [["WATER", "HOME", "MOTHER"]], "caption": "I don't want water.", "error": null}
+{"time": "2026-12-14 12:45:32", "glosses": ["WATER"], "top3": [["WATER", "EAT1", "HOME"]], "caption": "I don't want water.", "error": null}
+{"time": "2026-12-14 12:45:38", "glosses": ["PLEASE"], "top3": [["PLEASE", "HAPPY", "KNOW"]], "caption": "Please.", "error": null}
