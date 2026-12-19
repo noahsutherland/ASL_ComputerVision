@@ -6,7 +6,7 @@ The system recognizes 40 everyday conversational signs (plus a "no sign" state) 
 and body landmarks, groups them into sentences, and rewrites each sentence as grammatical
 English with a small language model (Qwen3) running locally.
 
-AI 485 Capstone, University of Wisconsin–Eau Claire, fall 2026 — Meyah Whitman and Noah Sutherland.
+AI 485 - AI Capstone, CS 355 - Software Engineering I, University of Wisconsin–Eau Claire, Fall 2026 — Meyah Whitman and Noah Sutherland.
 
 | | |
 |---|---|
@@ -74,8 +74,7 @@ ASL_ComputerVision/
 └── data/ncslgr/                   NCSLGR annotations and gloss_pairs.jsonl
 ```
 
-**Not in Git** (see `.gitignore`): `.venv/`, `models/` (MediaPipe files and the trained
-`best.pt`), `runs/`, `logs/`, and all datasets and extracted landmarks except `data/ncslgr/`.
+**Not in Git** (see `.gitignore`): `.venv/`, `models/` (MediaPipe files), `runs/`, `logs/`, and all datasets and extracted landmarks except `data/ncslgr/`.
 The datasets and training runs live in the team folder on the BOSE cluster.
 
 ---
@@ -95,13 +94,6 @@ uv pip install -r requirements.txt
 
 # MediaPipe model files → models/mediapipe/
 bash scripts/download_models.sh
-```
-
-Copy the trained checkpoint into `models/best.pt` (it is not in Git):
-
-```bash
-mkdir -p models
-rsync -avh <user>@bose.hpc.uwec.edu:<repo on cluster>/runs/<run name>/best.pt models/
 ```
 
 On macOS, allow camera access for Terminal or VS Code under
