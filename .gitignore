@@ -6,7 +6,6 @@ logs/
 checks/
 runs/
 models/*
-!models/best.pt
 data/*
 !data/ncslgr/
 *.npz
@@ -17,3 +16,4 @@ data/*
 captions_log.jsonl
 dup_report.csv
 .vscode
+!models/best.pt

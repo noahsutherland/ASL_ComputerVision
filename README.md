@@ -37,6 +37,7 @@ language model returns, so the video never waits for translation.
 ```
 ASL_ComputerVision/
 ├── requirements.txt
+├── models/best.pt                 trained checkpoint used by the live app
 ├── scripts/
 │   ├── live_caption.py            live app: webcam → signs → captions
 │   ├── caption_ui.py              caption window (caption bar, control panel, no-hands card)
