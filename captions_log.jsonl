@@ -95,13 +95,3 @@
 {"time": "2026-12-14 12:45:29", "glosses": ["WATER"], "top3": [["WATER", "HOME", "MOTHER"]], "caption": "I don't want water.", "error": null}
 {"time": "2026-12-14 12:45:32", "glosses": ["WATER"], "top3": [["WATER", "EAT1", "HOME"]], "caption": "I don't want water.", "error": null}
 {"time": "2026-12-14 12:45:38", "glosses": ["PLEASE"], "top3": [["PLEASE", "HAPPY", "KNOW"]], "caption": "Please.", "error": null}
-{"time": "2026-12-14 15:22:57", "glosses": ["WATER"], "top3": [["WATER", "NOSIGN", "WHERE"]], "caption": "Water.", "error": null}
-{"time": "2026-12-14 15:23:05", "glosses": ["WANT1"], "top3": [["WANT1", "WHAT1", "TODAY"]], "caption": "Want.", "error": null}
-{"time": "2026-12-14 15:23:46", "glosses": ["EAT1"], "top3": [["EAT1", "THANKYOU", "HOME"]], "caption": "Eat.", "error": null}
-{"time": "2026-12-14 15:24:09", "glosses": ["KNOW"], "top3": [["KNOW", "NOSIGN", "HOME"]], "caption": "Know.", "error": null}
-{"time": "2026-12-14 15:24:50", "glosses": ["UNDERSTAND"], "top3": [["UNDERSTAND", "KNOW", "FATHER"]], "caption": "Understand.", "error": null}
-{"time": "2026-12-14 15:24:55", "glosses": ["LIKE"], "top3": [["LIKE", "NOSIGN", "BAD"]], "caption": "Like.", "error": null}
-{"time": "2026-12-14 15:25:06", "glosses": ["KNOW"], "top3": [["KNOW", "NOSIGN", "SICK"]], "caption": "Know.", "error": null}
-{"time": "2026-12-14 15:25:15", "glosses": ["KNOW"], "top3": [["KNOW", "NOSIGN", "WHY"]], "caption": "Know.", "error": null}
-{"time": "2026-12-14 15:26:47", "glosses": ["KNOW"], "top3": [["KNOW", "NOSIGN", "WHY"]], "caption": "Know.", "error": null}
-{"time": "2026-12-14 15:26:49", "glosses": ["FINISH"], "top3": [["FINISH", "FAMILY", "SAD"]], "caption": "Finish.", "error": null}

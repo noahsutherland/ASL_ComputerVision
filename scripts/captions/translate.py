@@ -58,6 +58,8 @@ Gloss is a word-by-word transcription of signs, so it is not English grammar:
 - NO after a sign negates it: LIKE NO = "don't like". FINISH after a verb means it already happened.
 - IX means pointing (he, she, it, there); IX-1p = I/me, IX-2p = you. fs-NAME is a fingerspelled word.
 - If no subject is signed, assume "I" for statements and "you" for questions.
+- Never add "no", "not", "don't" or any negation unless NO is in the gloss.
+- Never add words for signs that are not in the gloss (for example "water" when WATER is not signed).
 Reply with exactly one short, natural English sentence. Do not explain and do not add facts
 that the gloss does not contain."""
  
@@ -235,6 +237,18 @@ def fallback(glosses) -> str:
     return s + ("?" if QUESTION & set(glosses) else ".")
  
  
+# A single sign is captioned directly, without the LLM: with only one gloss, the
+# model tends to copy extra words from its examples (live test: WATER -> "I don't
+# want water."). This is also instant instead of ~1.5 s.
+SINGLE = {"HELLO": "Hello!", "STOP": "Stop!", "HELP": "Help!", "FINISH": "Finished.",
+          "KNOW": "I know.", "UNDERSTAND": "I understand.", "THANK-YOU": "Thank you.",
+          "SORRY": "Sorry.", "YES": "Yes.", "NO": "No.", "PLEASE": "Please."}
+ 
+ 
+def single_sign(gloss: str) -> str:
+    return SINGLE.get(gloss) or fallback([gloss])
+ 
+ 
 _warned = False
  
  
@@ -249,6 +263,8 @@ def gloss_to_english(glosses, model=None) -> str:
     clean = tuple(clean_label(g) for g in glosses if g and clean_label(g) != "NOSIGN")
     if not clean:
         return ""
+    if len(clean) == 1:
+        return single_sign(clean[0])
     try:
         out = _translate(clean, model or MODEL)
         return out or fallback(clean)
