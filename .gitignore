@@ -16,3 +16,4 @@ data/*
 *.mp4
 captions_log.jsonl
 dup_report.csv
+.vscode
