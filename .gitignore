@@ -13,3 +13,4 @@ data/*
 *.pt
 *.avi
 *.mp4
+captions_log.jsonl

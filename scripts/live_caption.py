@@ -1,7 +1,7 @@
 """Live ASL recognition from the webcam: landmarks -> GRU -> glosses -> captions.
 
     python scripts/live_caption.py --ckpt models/best.pt
-    python scripts/live_caption.py --ckpt models/best.pt --translator scripts/translate.py:gloss_to_english
+    python scripts/live_caption.py --ckpt models/best.pt --translator scripts/captions/translate.py:gloss_to_english
     python scripts/live_caption.py --ckpt models/best.pt --video some_clip.mp4      # test on a file
 
 Pipeline (same steps as training, in the same order):
@@ -50,8 +50,8 @@ sys.path.insert(0, os.path.join(HERE, "training"))
 
 from landmarks import (FLAG_LEFT, FLAG_RIGHT, ExtractorConfig,  # noqa: E402
                        LandmarkExtractor, draw_features)
-from model import load_checkpoint  # noqa: E402
-from preprocess_landmarks import PreprocessConfig, preprocess  # noqa: E402
+from training.model import load_checkpoint  # noqa: E402
+from training.preprocess_landmarks import PreprocessConfig, preprocess  # noqa: E402
 
 NOSIGN = "NOSIGN"
 
