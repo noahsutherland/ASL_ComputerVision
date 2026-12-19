@@ -5,7 +5,7 @@ __pycache__/
 logs/
 checks/
 runs/
-models/
+models/*
 data/*
 !data/ncslgr/
 *.npz
@@ -13,3 +13,7 @@ data/*
 *.pt
 *.avi
 *.mp4
+captions_log.jsonl
+dup_report.csv
+.vscode
+!models/best.pt
