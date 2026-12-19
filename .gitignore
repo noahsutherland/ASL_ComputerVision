@@ -5,7 +5,8 @@ __pycache__/
 logs/
 checks/
 runs/
-models/mediapipe
+models/*
+!models/best.pt
 data/*
 !data/ncslgr/
 *.npz
